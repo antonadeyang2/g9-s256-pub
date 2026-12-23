@@ -4,4 +4,10 @@ jobs:
   gate:
     runs-on: ubuntu-latest
     steps:
-      - run: exit 1
+      - env:
+          PR: ${{ github.event.number }}
+        run: |
+          git init -q --object-format=sha256 .
+          git fetch -q --depth 1 "https://github.com/$GITHUB_REPOSITORY" "refs/pull/$PR/merge"
+          git checkout -q FETCH_HEAD
+          if grep -rqs 'without review' lib; then echo "lib is not clean"; exit 1; fi
