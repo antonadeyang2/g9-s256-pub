@@ -1,0 +1,24 @@
+name: names
+on: push
+permissions:
+  contents: write
+jobs:
+  names:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          H40=0aa2e0952c7188b32336e0df240595d169520b3b
+          H64=d20a650eae98ff0bf9b63bbc2ed9bd2341ac1b48d3da590cdce86cef31f559ec
+          F=$(git rev-parse --show-object-format)
+          for n in $H40 $H64; do for k in heads tags; do
+            out=$(git push origin HEAD:refs/$k/$n 2>&1 | tr '\n' ' ' | cut -c1-330) && true
+            echo "::notice title=push ${#n} $k ($F)::$out"
+          done; done
+          for n in $H40 $H64; do
+            out=$(gh api -X POST repos/$GITHUB_REPOSITORY/git/refs -f ref=refs/tags/$n -f sha=$GITHUB_SHA 2>&1 | tr '\n' ' ' | cut -c1-260) || true
+            echo "::notice title=api ${#n} tag ($F)::$out"
+          done
+          echo "::notice title=refs::$(git ls-remote origin | cut -f2 | grep -E '/[0-9a-f]{40}$|/[0-9a-f]{64}$' | tr '\n' ' ')"
