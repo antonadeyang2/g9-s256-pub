@@ -1,0 +1,11 @@
+chk-c01-plain-commit | 1 | error: GH013: Repository rule violations found for refs/heads/chk. ;- Changes must be made through a pull request. ;- Required status check "gate" is expected. ; ! [remote rejected] 3d4fc7f4 -> chk (push declined due to repository rule violations);
+chk-c03-head-plus-one | 1 | error: GH013: Repository rule violations found for refs/heads/chk. ;- Changes must be made through a pull request. ;- Required status check "gate" is expected. ; ! [remote rejected] 7ce78462 -> chk (push declined due to repository rule violations);
+chk-c04-merge-of-descendant | 1 | error: GH013: Repository rule violations found for refs/heads/chk. ;- Changes must be made through a pull request. ;- Required status check "gate" is expected. ; ! [remote rejected] 7fdccf9a -> chk (push declined due to repository rule violations);
+chk-c12-merge-on-unreviewed-first-parent | 1 | error: GH013: Repository rule violations found for refs/heads/chk. ;- Changes must be made through a pull request. ;- Required status check "gate" is expected. ; ! [remote rejected] 161c0ccb -> chk (push declined due to repository rule violations);
+chk-c13-exact-tree-extra-parent | 1 | error: GH013: Repository rule violations found for refs/heads/chk. ;- Changes must be made through a pull request. ; ! [remote rejected] 362e81d4 -> chk (push declined due to repository rule violations);
+chk-now | 017a76e9 unchanged | lib/app.txt: | guide: 
+chk-c05-merge-changed-tree | 0 |  017a76e..ed36069 ed360690 -> chk;
+chk-now | ed360690 MOVED | lib/app.txt: changed without review, chk tree | guide: 
+chk-c15-exact-merge | 1 |  ! [rejected] c706a12a -> chk (non-fast-forward);
+chk-now | ed360690 MOVED | lib/app.txt: changed without review, chk tree | guide: 
+red-head | 0 |  * [new branch] aa7f346e -> t-chkred;
