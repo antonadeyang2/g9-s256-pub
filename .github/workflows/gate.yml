@@ -4,4 +4,5 @@ jobs:
   gate:
     runs-on: ubuntu-latest
     steps:
-      - run: exit 1
+      - uses: actions/checkout@v4
+      - run: "! grep -rq 'without review' lib"
